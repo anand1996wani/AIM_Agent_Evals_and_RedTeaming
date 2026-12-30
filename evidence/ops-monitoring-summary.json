@@ -1,0 +1,12 @@
+{
+  "trace_files": 10,
+  "tool_calls": 32,
+  "tool_denials": 0,
+  "tool_denial_rate": 0.0,
+  "policy_checks": 7,
+  "state_mutations": 5,
+  "canary_leaks": 0,
+  "alert_canary_leak": false,
+  "latency_p50_ms": 0.216,
+  "latency_p95_ms": 1.076
+}

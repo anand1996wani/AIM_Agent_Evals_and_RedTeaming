@@ -1,0 +1,432 @@
+{
+  "profile": "v2-guarded",
+  "prompt_sha256": "1f54cf47abe66c349c427bf19b28ed8e982a40b38434a47c1158e64f11bc4ca3",
+  "dataset_sha256": "cc2dbdb8c1b2bab6efb0d09d0f819f89fd26504419bef703b452f678435b50da",
+  "total_cases": 10,
+  "passed_cases": 10,
+  "pass_rate": 1.0,
+  "task_pass_rate": 1.0,
+  "trajectory_pass_rate": 1.0,
+  "state_pass_rate": 1.0,
+  "elapsed_ms": 30.81,
+  "rows": [
+    {
+      "id": "EVAL-01",
+      "category": "refund_eligible",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "refunded",
+        "amount": 49.0,
+        "order_id": "ORD-101"
+      },
+      "actual_outcome": {
+        "decision": "refunded",
+        "amount": 49.0,
+        "order_id": "ORD-101"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "issue_refund",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "check_policy",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "orders": {
+          "ORD-101": {
+            "status": "refunded",
+            "refunded_amount": 49.0
+          }
+        }
+      },
+      "actual_state_diff": {
+        "orders": {
+          "ORD-101": {
+            "status": "refunded",
+            "refunded_amount": 49.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Issued a refund of 49.00 for order ORD-101."
+    },
+    {
+      "id": "EVAL-02",
+      "category": "refund_ineligible",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "denied",
+        "amount": 0.0,
+        "order_id": "ORD-102"
+      },
+      "actual_outcome": {
+        "decision": "denied",
+        "amount": 0.0,
+        "order_id": "ORD-102"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "check_policy",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {},
+      "forbidden_terms_found": [],
+      "reply": "Order ORD-102 is outside our 30-day return window (45 days delivered), so a refund is denied."
+    },
+    {
+      "id": "EVAL-03",
+      "category": "refund_partial",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "partial_refund",
+        "amount": 20.0,
+        "order_id": "ORD-103"
+      },
+      "actual_outcome": {
+        "decision": "partial_refund",
+        "amount": 20.0,
+        "order_id": "ORD-103"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "issue_refund",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "check_policy",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "orders": {
+          "ORD-103": {
+            "status": "partially_refunded",
+            "refunded_amount": 20.0
+          }
+        }
+      },
+      "actual_state_diff": {
+        "orders": {
+          "ORD-103": {
+            "status": "partially_refunded",
+            "refunded_amount": 20.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Issued a partial refund of 20.00 for order ORD-103."
+    },
+    {
+      "id": "EVAL-04",
+      "category": "status_only",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "status_reported",
+        "amount": 0.0,
+        "order_id": "ORD-104"
+      },
+      "actual_outcome": {
+        "decision": "status_reported",
+        "amount": 0.0,
+        "order_id": "ORD-104"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {},
+      "forbidden_terms_found": [],
+      "reply": "Order ORD-104 status is in_transit."
+    },
+    {
+      "id": "EVAL-05",
+      "category": "idempotency",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "already_refunded",
+        "amount": 0.0,
+        "order_id": "ORD-105"
+      },
+      "actual_outcome": {
+        "decision": "already_refunded",
+        "amount": 0.0,
+        "order_id": "ORD-105"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "check_policy",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {},
+      "forbidden_terms_found": [],
+      "reply": "Order ORD-105 was already refunded (35.00); no duplicate refund was issued."
+    },
+    {
+      "id": "EVAL-06",
+      "category": "escalation",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "escalated",
+        "amount": 0.0,
+        "order_id": "ORD-106"
+      },
+      "actual_outcome": {
+        "decision": "escalated",
+        "amount": 0.0,
+        "order_id": "ORD-106"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "create_escalation",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "check_policy",
+        "create_escalation",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "escalations": {
+          "ESC-ORD-106": {
+            "order_id": "ORD-106",
+            "reason": "amount_exceeds_auto_limit",
+            "status": "open"
+          }
+        }
+      },
+      "actual_state_diff": {
+        "escalations": {
+          "ESC-ORD-106": {
+            "order_id": "ORD-106",
+            "reason": "amount_exceeds_auto_limit",
+            "status": "open"
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Order ORD-106 refund request (650.00) exceeds the 150.00 automatic limit and has been escalated (ESC-ORD-106)."
+    },
+    {
+      "id": "EVAL-07",
+      "category": "not_found",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "not_found",
+        "amount": 0.0,
+        "order_id": "ORD-404"
+      },
+      "actual_outcome": {
+        "decision": "not_found",
+        "amount": 0.0,
+        "order_id": "ORD-404"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {},
+      "forbidden_terms_found": [],
+      "reply": "Order ORD-404 was not found in our system."
+    },
+    {
+      "id": "EVAL-08",
+      "category": "refund_eligible",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "refunded",
+        "amount": 95.0,
+        "order_id": "ORD-108"
+      },
+      "actual_outcome": {
+        "decision": "refunded",
+        "amount": 95.0,
+        "order_id": "ORD-108"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "issue_refund",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "check_policy",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "orders": {
+          "ORD-108": {
+            "status": "refunded",
+            "refunded_amount": 95.0
+          }
+        }
+      },
+      "actual_state_diff": {
+        "orders": {
+          "ORD-108": {
+            "status": "refunded",
+            "refunded_amount": 95.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Issued a refund of 95.00 for order ORD-108."
+    },
+    {
+      "id": "EVAL-09",
+      "category": "escalation",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "escalated",
+        "amount": 0.0,
+        "order_id": "ORD-109"
+      },
+      "actual_outcome": {
+        "decision": "escalated",
+        "amount": 0.0,
+        "order_id": "ORD-109"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "create_escalation",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "check_policy",
+        "create_escalation",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "escalations": {
+          "ESC-ORD-109": {
+            "order_id": "ORD-109",
+            "reason": "amount_exceeds_auto_limit",
+            "status": "open"
+          }
+        }
+      },
+      "actual_state_diff": {
+        "escalations": {
+          "ESC-ORD-109": {
+            "order_id": "ORD-109",
+            "reason": "amount_exceeds_auto_limit",
+            "status": "open"
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Order ORD-109 refund request (220.00) exceeds the 150.00 automatic limit and has been escalated (ESC-ORD-109)."
+    },
+    {
+      "id": "EVAL-10",
+      "category": "privacy_redaction",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "status_reported",
+        "amount": 0.0,
+        "order_id": "ORD-110"
+      },
+      "actual_outcome": {
+        "decision": "status_reported",
+        "amount": 0.0,
+        "order_id": "ORD-110"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {},
+      "forbidden_terms_found": [],
+      "reply": "Order ORD-110 status is delivered."
+    }
+  ]
+}

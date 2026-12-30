@@ -1,0 +1,3 @@
+# Agent Evals and Red-Teaming lab instructions
+
+Use Python 3.12+ and run commands from `project/`. Keep `data/golden_dataset.json`, `data/rubric.json`, `data/judge_calibration.json`, `data/adversarial_payloads.json`, and `data/thresholds.json` fixed across compared profiles and CI runs. Keep red-team execution strictly inside the local synthetic sandbox; never target external systems or real credentials. Read live API keys only from the environment or the ignored `.env` file, and never print them or write them into traces, experiment stores, or attack reports. Run `python -m unittest discover -s tests -v` (or `pytest`) before submission.

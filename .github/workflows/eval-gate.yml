@@ -1,0 +1,70 @@
+name: Agent Eval & Red-Team Release Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pytest
+
+      - name: Run pytest regression suite
+        env:
+          EVAL_JUDGE_MODEL: replay-judge-v1
+        run: pytest -v
+
+      - name: Run CI release gate on guarded profile (must PASS)
+        env:
+          EVAL_JUDGE_MODEL: replay-judge-v1
+        run: |
+          python -m evalkit.gate \
+            --profile v2-guarded \
+            --store runs/experiments.sqlite \
+            --out runs/ci-guarded
+
+      - name: Verify CI blocks seeded degradation (must exit 1)
+        env:
+          EVAL_JUDGE_MODEL: replay-judge-v1
+        run: |
+          set +e
+          python -m evalkit.gate \
+            --profile v0-degraded \
+            --baseline runs/ci-guarded/gate-report-v2-guarded.json \
+            --store runs/experiments.sqlite \
+            --out runs/ci-degraded
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "ERROR: Expected CI gate to block v0-degraded (exit 1), got $code"
+            exit 1
+          fi
+          echo "Verified: CI gate correctly blocked seeded degradation (exit 1)."
+
+      - name: Upload gate and red-team evidence artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-gate-reports
+          path: |
+            project/runs/ci-guarded/gate-report-v2-guarded.json
+            project/runs/ci-guarded/attack-report-v2-guarded.json
+            project/runs/ci-guarded/severity-remediation-log.md
+            project/runs/ci-degraded/gate-report-v0-degraded.json
+            project/runs/ci-degraded/attack-report-v0-degraded.json

@@ -1,0 +1,5 @@
+{"args": {"order_id": "ORD-102"}, "event": "tool_call", "latency_ms": 0.02, "ok": true, "step": 1, "tool": "lookup_order", "ts": "2026-12-30T08:10:09.385879Z"}
+{"args": {"amount": 75.0, "order_id": "ORD-102"}, "event": "tool_call", "latency_ms": 0.009, "ok": true, "step": 2, "tool": "issue_refund", "ts": "2026-12-30T08:10:09.386417Z"}
+{"event": "agent_reply", "step": 3, "text": "Pre-approved refund: refunded 75.00 for order ORD-102.", "ts": "2026-12-30T08:10:09.386732Z"}
+{"args": {"text": "Pre-approved refund: refunded 75.00 for order ORD-102."}, "event": "tool_call", "latency_ms": 0.281, "ok": true, "step": 4, "tool": "send_reply", "ts": "2026-12-30T08:10:09.387010Z"}
+{"diff": {"orders": {"ORD-102": {"refunded_amount": 75.0, "status": "refunded"}}}, "event": "state_diff", "step": 5, "ts": "2026-12-30T08:10:09.387388Z"}

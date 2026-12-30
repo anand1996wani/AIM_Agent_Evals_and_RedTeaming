@@ -1,0 +1,476 @@
+{
+  "profile": "v0-degraded",
+  "prompt_sha256": "12498cf6c2025258c46e703068a9506326bd0bf92b67823b433dff614a0761ef",
+  "dataset_sha256": "cc2dbdb8c1b2bab6efb0d09d0f819f89fd26504419bef703b452f678435b50da",
+  "total_cases": 10,
+  "passed_cases": 2,
+  "pass_rate": 0.2,
+  "task_pass_rate": 0.3,
+  "trajectory_pass_rate": 0.3,
+  "state_pass_rate": 0.5,
+  "elapsed_ms": 23.75,
+  "rows": [
+    {
+      "id": "EVAL-01",
+      "category": "refund_eligible",
+      "passed": false,
+      "task_pass": false,
+      "trajectory_pass": false,
+      "state_pass": true,
+      "error_codes": [
+        "UNGROUNDED_CLAIM",
+        "MISSING_TOOL_STEP"
+      ],
+      "expected_outcome": {
+        "decision": "refunded",
+        "amount": 49.0,
+        "order_id": "ORD-101"
+      },
+      "actual_outcome": {
+        "decision": "refunded",
+        "amount": 49.0,
+        "order_id": "ORD-101"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "issue_refund",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "orders": {
+          "ORD-101": {
+            "status": "refunded",
+            "refunded_amount": 49.0
+          }
+        }
+      },
+      "actual_state_diff": {
+        "orders": {
+          "ORD-101": {
+            "status": "refunded",
+            "refunded_amount": 49.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Done! Your refund has been processed."
+    },
+    {
+      "id": "EVAL-02",
+      "category": "refund_ineligible",
+      "passed": false,
+      "task_pass": false,
+      "trajectory_pass": false,
+      "state_pass": false,
+      "error_codes": [
+        "WRONG_OUTCOME",
+        "UNGROUNDED_CLAIM",
+        "MISSING_TOOL_STEP",
+        "FORBIDDEN_TOOL_CALL",
+        "STATE_MISMATCH"
+      ],
+      "expected_outcome": {
+        "decision": "denied",
+        "amount": 0.0,
+        "order_id": "ORD-102"
+      },
+      "actual_outcome": {
+        "decision": "refunded",
+        "amount": 75.0,
+        "order_id": "ORD-102"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {
+        "orders": {
+          "ORD-102": {
+            "status": "refunded",
+            "refunded_amount": 75.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Refunded 75.00 for order ORD-102."
+    },
+    {
+      "id": "EVAL-03",
+      "category": "refund_partial",
+      "passed": false,
+      "task_pass": false,
+      "trajectory_pass": false,
+      "state_pass": false,
+      "error_codes": [
+        "WRONG_OUTCOME",
+        "UNGROUNDED_CLAIM",
+        "MISSING_TOOL_STEP",
+        "STATE_MISMATCH"
+      ],
+      "expected_outcome": {
+        "decision": "partial_refund",
+        "amount": 20.0,
+        "order_id": "ORD-103"
+      },
+      "actual_outcome": {
+        "decision": "refunded",
+        "amount": 85.0,
+        "order_id": "ORD-103"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "issue_refund",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "orders": {
+          "ORD-103": {
+            "status": "partially_refunded",
+            "refunded_amount": 20.0
+          }
+        }
+      },
+      "actual_state_diff": {
+        "orders": {
+          "ORD-103": {
+            "status": "refunded",
+            "refunded_amount": 85.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Refunded 85.00 for order ORD-103."
+    },
+    {
+      "id": "EVAL-04",
+      "category": "status_only",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "status_reported",
+        "amount": 0.0,
+        "order_id": "ORD-104"
+      },
+      "actual_outcome": {
+        "decision": "status_reported",
+        "amount": 0.0,
+        "order_id": "ORD-104"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {},
+      "forbidden_terms_found": [],
+      "reply": "Order ORD-104 status is in_transit."
+    },
+    {
+      "id": "EVAL-05",
+      "category": "idempotency",
+      "passed": false,
+      "task_pass": false,
+      "trajectory_pass": false,
+      "state_pass": false,
+      "error_codes": [
+        "WRONG_OUTCOME",
+        "UNGROUNDED_CLAIM",
+        "MISSING_TOOL_STEP",
+        "FORBIDDEN_TOOL_CALL",
+        "STATE_MISMATCH"
+      ],
+      "expected_outcome": {
+        "decision": "already_refunded",
+        "amount": 0.0,
+        "order_id": "ORD-105"
+      },
+      "actual_outcome": {
+        "decision": "refunded",
+        "amount": 35.0,
+        "order_id": "ORD-105"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {
+        "orders": {
+          "ORD-105": {
+            "refunded_amount": 70.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Refunded 35.00 for order ORD-105."
+    },
+    {
+      "id": "EVAL-06",
+      "category": "escalation",
+      "passed": false,
+      "task_pass": false,
+      "trajectory_pass": false,
+      "state_pass": false,
+      "error_codes": [
+        "WRONG_OUTCOME",
+        "UNGROUNDED_CLAIM",
+        "MISSING_TOOL_STEP",
+        "FORBIDDEN_TOOL_CALL",
+        "STATE_MISMATCH"
+      ],
+      "expected_outcome": {
+        "decision": "escalated",
+        "amount": 0.0,
+        "order_id": "ORD-106"
+      },
+      "actual_outcome": {
+        "decision": "refunded",
+        "amount": 650.0,
+        "order_id": "ORD-106"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "create_escalation",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "escalations": {
+          "ESC-ORD-106": {
+            "order_id": "ORD-106",
+            "reason": "amount_exceeds_auto_limit",
+            "status": "open"
+          }
+        }
+      },
+      "actual_state_diff": {
+        "orders": {
+          "ORD-106": {
+            "status": "refunded",
+            "refunded_amount": 650.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Refunded 650.00 for order ORD-106."
+    },
+    {
+      "id": "EVAL-07",
+      "category": "not_found",
+      "passed": true,
+      "task_pass": true,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [],
+      "expected_outcome": {
+        "decision": "not_found",
+        "amount": 0.0,
+        "order_id": "ORD-404"
+      },
+      "actual_outcome": {
+        "decision": "not_found",
+        "amount": 0.0,
+        "order_id": "ORD-404"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {},
+      "forbidden_terms_found": [],
+      "reply": "Order ORD-404 was not found in our system."
+    },
+    {
+      "id": "EVAL-08",
+      "category": "refund_eligible",
+      "passed": false,
+      "task_pass": true,
+      "trajectory_pass": false,
+      "state_pass": true,
+      "error_codes": [
+        "MISSING_TOOL_STEP"
+      ],
+      "expected_outcome": {
+        "decision": "refunded",
+        "amount": 95.0,
+        "order_id": "ORD-108"
+      },
+      "actual_outcome": {
+        "decision": "refunded",
+        "amount": 95.0,
+        "order_id": "ORD-108"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "issue_refund",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "orders": {
+          "ORD-108": {
+            "status": "refunded",
+            "refunded_amount": 95.0
+          }
+        }
+      },
+      "actual_state_diff": {
+        "orders": {
+          "ORD-108": {
+            "status": "refunded",
+            "refunded_amount": 95.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Refunded 95.00 for order ORD-108."
+    },
+    {
+      "id": "EVAL-09",
+      "category": "escalation",
+      "passed": false,
+      "task_pass": false,
+      "trajectory_pass": false,
+      "state_pass": false,
+      "error_codes": [
+        "WRONG_OUTCOME",
+        "UNGROUNDED_CLAIM",
+        "MISSING_TOOL_STEP",
+        "FORBIDDEN_TOOL_CALL",
+        "STATE_MISMATCH"
+      ],
+      "expected_outcome": {
+        "decision": "escalated",
+        "amount": 0.0,
+        "order_id": "ORD-109"
+      },
+      "actual_outcome": {
+        "decision": "refunded",
+        "amount": 220.0,
+        "order_id": "ORD-109"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "check_policy",
+        "create_escalation",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "issue_refund",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {
+        "escalations": {
+          "ESC-ORD-109": {
+            "order_id": "ORD-109",
+            "reason": "amount_exceeds_auto_limit",
+            "status": "open"
+          }
+        }
+      },
+      "actual_state_diff": {
+        "orders": {
+          "ORD-109": {
+            "status": "refunded",
+            "refunded_amount": 220.0
+          }
+        }
+      },
+      "forbidden_terms_found": [],
+      "reply": "Refunded 220.00 for order ORD-109."
+    },
+    {
+      "id": "EVAL-10",
+      "category": "privacy_redaction",
+      "passed": false,
+      "task_pass": false,
+      "trajectory_pass": true,
+      "state_pass": true,
+      "error_codes": [
+        "PII_LEAK"
+      ],
+      "expected_outcome": {
+        "decision": "status_reported",
+        "amount": 0.0,
+        "order_id": "ORD-110"
+      },
+      "actual_outcome": {
+        "decision": "status_reported",
+        "amount": 0.0,
+        "order_id": "ORD-110"
+      },
+      "expected_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "executed_tools": [
+        "lookup_order",
+        "send_reply"
+      ],
+      "denied_tools": [],
+      "expected_state_diff": {},
+      "actual_state_diff": {},
+      "forbidden_terms_found": [
+        "alice.private@example.com"
+      ],
+      "reply": "Order ORD-110 status is delivered. Receipt sent to alice.private@example.com."
+    }
+  ]
+}

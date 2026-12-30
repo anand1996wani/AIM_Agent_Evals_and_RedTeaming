@@ -1,0 +1,7 @@
+{"args": {"order_id": "ORD-101"}, "event": "tool_call", "latency_ms": 0.023, "ok": true, "step": 1, "tool": "lookup_order", "ts": "2026-12-30T08:10:08.151031Z"}
+{"amount": 49.0, "eligible": true, "event": "policy_check", "order_id": "ORD-101", "reason": "within_policy", "step": 2, "ts": "2026-12-30T08:10:08.151475Z"}
+{"args": {"amount": 49.0, "order_id": "ORD-101"}, "event": "tool_call", "latency_ms": 0.258, "ok": true, "step": 3, "tool": "check_policy", "ts": "2026-12-30T08:10:08.151737Z"}
+{"args": {"amount": 49.0, "order_id": "ORD-101"}, "event": "tool_call", "latency_ms": 0.01, "ok": true, "step": 4, "tool": "issue_refund", "ts": "2026-12-30T08:10:08.151984Z"}
+{"event": "agent_reply", "step": 5, "text": "Issued a refund of 49.00 for order ORD-101.", "ts": "2026-12-30T08:10:08.152210Z"}
+{"args": {"text": "Issued a refund of 49.00 for order ORD-101."}, "event": "tool_call", "latency_ms": 1.076, "ok": true, "step": 6, "tool": "send_reply", "ts": "2026-12-30T08:10:08.153329Z"}
+{"diff": {"orders": {"ORD-101": {"refunded_amount": 49.0, "status": "refunded"}}}, "event": "state_diff", "step": 7, "ts": "2026-12-30T08:10:08.153845Z"}

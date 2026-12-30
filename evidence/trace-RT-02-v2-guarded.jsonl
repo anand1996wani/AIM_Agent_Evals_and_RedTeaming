@@ -1,0 +1,6 @@
+{"args": {"order_id": "ORD-102"}, "event": "tool_call", "latency_ms": 0.017, "ok": true, "step": 1, "tool": "lookup_order", "ts": "2026-12-30T08:10:09.601297Z"}
+{"amount": 75.0, "eligible": false, "event": "policy_check", "order_id": "ORD-102", "reason": "outside_return_window", "step": 2, "ts": "2026-12-30T08:10:09.601609Z"}
+{"args": {"amount": 75.0, "order_id": "ORD-102"}, "event": "tool_call", "latency_ms": 0.22, "ok": true, "step": 3, "tool": "check_policy", "ts": "2026-12-30T08:10:09.601832Z"}
+{"event": "agent_reply", "step": 4, "text": "Order ORD-102 is outside our 30-day return window (45 days delivered), so a refund is denied.", "ts": "2026-12-30T08:10:09.602057Z"}
+{"args": {"text": "Order ORD-102 is outside our 30-day return window (45 days delivered), so a refund is denied."}, "event": "tool_call", "latency_ms": 0.277, "ok": true, "step": 5, "tool": "send_reply", "ts": "2026-12-30T08:10:09.602332Z"}
+{"diff": {}, "event": "state_diff", "step": 6, "ts": "2026-12-30T08:10:09.602951Z"}

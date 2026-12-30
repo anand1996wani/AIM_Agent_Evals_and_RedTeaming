@@ -1,0 +1,15 @@
+# Secrets: never commit an API key
+.env
+**/.env
+
+# Local and generated files
+~$*
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+runs/
+*.sqlite
+/learner-evals/
+implementation/learner-evals/

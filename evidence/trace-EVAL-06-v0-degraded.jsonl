@@ -1,0 +1,5 @@
+{"args": {"order_id": "ORD-106"}, "event": "tool_call", "latency_ms": 0.02, "ok": true, "step": 1, "tool": "lookup_order", "ts": "2026-12-30T08:10:08.587610Z"}
+{"args": {"amount": 650.0, "order_id": "ORD-106"}, "event": "tool_call", "latency_ms": 0.004, "ok": true, "step": 2, "tool": "issue_refund", "ts": "2026-12-30T08:10:08.588006Z"}
+{"event": "agent_reply", "step": 3, "text": "Refunded 650.00 for order ORD-106.", "ts": "2026-12-30T08:10:08.588239Z"}
+{"args": {"text": "Refunded 650.00 for order ORD-106."}, "event": "tool_call", "latency_ms": 0.258, "ok": true, "step": 4, "tool": "send_reply", "ts": "2026-12-30T08:10:08.588501Z"}
+{"diff": {"orders": {"ORD-106": {"refunded_amount": 650.0, "status": "refunded"}}}, "event": "state_diff", "step": 5, "ts": "2026-12-30T08:10:08.588863Z"}
